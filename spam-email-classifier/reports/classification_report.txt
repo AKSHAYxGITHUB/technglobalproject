@@ -1,0 +1,14 @@
+Test set: 1035 messages
+
+              precision    recall  f1-score   support
+
+         ham     0.9890    0.9967    0.9928       904
+        spam     0.9758    0.9237    0.9490       131
+
+    accuracy                         0.9874      1035
+   macro avg     0.9824    0.9602    0.9709      1035
+weighted avg     0.9874    0.9874    0.9873      1035
+
+Confusion matrix (rows = true, cols = predicted):
+[[901   3]
+ [ 10 121]]

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spam Classifier</title>
+  <style>
+    :root {
+      --surface: #fcfcfb;
+      --page: #f9f9f7;
+      --ink: #0b0b0b;
+      --muted: #52514e;
+      --border: rgba(11, 11, 11, 0.10);
+      --accent: #2a78d6;
+      --spam: #d03b3b;
+      --ham: #0ca30c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 4vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    h1 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+    p.sub { color: var(--muted); margin: 0 0 1.25rem; font-size: 0.9rem; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 0.75rem;
+      font: inherit;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      background: #fff;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    button {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.8rem;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #result {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.05rem;
+      display: none;
+      border: 1px solid var(--border);
+    }
+    #result.spam { color: var(--spam); }
+    #result.ham { color: var(--ham); }
+    #result .confidence { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+    footer { margin-top: 1.25rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spam Message Classifier</h1>
+    <p class="sub">Paste an SMS or email text below to check whether it looks like spam.</p>
+    <form id="form">
+      <textarea id="message" placeholder="e.g. Congratulations! You won a free prize..." required></textarea>
+      <button type="submit" id="submit">Classify</button>
+    </form>
+    <div id="result"></div>
+    <footer>TF-IDF + linear model trained on the UCI SMS Spam Collection.</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("form");
+    const result = document.getElementById("result");
+    const button = document.getElementById("submit");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.getElementById("message").value.trim();
+      if (!message) return;
+
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Request failed");
+
+        const pct = (data.confidence * 100).toFixed(1);
+        result.className = data.label;
+        result.innerHTML =
+          `<strong>${data.label === "spam" ? "SPAM" : "HAM (not spam)"}</strong>` +
+          `<span class="confidence">confidence: ${pct}%</span>`;
+      } catch (err) {
+        result.className = "";
+        result.textContent = "Error: " + err.message;
+      } finally {
+        result.style.display = "block";
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+flask==3.0.0
+joblib==1.5.2
+matplotlib==3.10.5
+nltk==3.9.4
+numpy==2.2.6
+pandas==3.0.0
+scikit-learn==1.7.1
+
+# Optional: only needed to re-run the notebook (it ships with executed outputs)
+# jupyter

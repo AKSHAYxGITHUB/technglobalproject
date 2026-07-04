@@ -1,0 +1,48 @@
+{
+  "train_size": 4136,
+  "test_size": 1035,
+  "best_model": "Multinomial Naive Bayes",
+  "best_params": {
+    "Multinomial Naive Bayes": {
+      "clf__alpha": 0.1,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "Logistic Regression": {
+      "clf__C": 10.0,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "Linear SVM": {
+      "clf__estimator__C": 1.0,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    }
+  },
+  "test_metrics": {
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.9874396135265701,
+      "precision": 0.9758064516129032,
+      "recall": 0.9236641221374046,
+      "f1": 0.9490196078431372
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9816425120772947,
+      "precision": 0.9745762711864406,
+      "recall": 0.8778625954198473,
+      "f1": 0.9236947791164659
+    },
+    "Linear SVM": {
+      "accuracy": 0.9845410628019323,
+      "precision": 0.967479674796748,
+      "recall": 0.9083969465648855,
+      "f1": 0.937007874015748
+    }
+  }
+}
